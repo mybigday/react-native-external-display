@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { View, Button } from 'react-native'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { SceneManager } from 'react-native-external-display'
 
 import SimpleTextInterval from './SimpleTextInterval'
@@ -27,18 +28,24 @@ function App() {
 
   const Example = exampleMap[page]
 
-  if (Example) {
-    return <Example onBack={() => setPage(null)} />
-  }
-
   return (
-    <View
-      style={{ flex: 1, backgroundColor: 'black', justifyContent: 'center' }}
-    >
-      {Object.keys(exampleMap).map((key) => (
-        <Button key={key} title={key} onPress={() => setPage(key)} />
-      ))}
-    </View>
+    <SafeAreaProvider>
+      {Example ? (
+        <Example onBack={() => setPage(null)} />
+      ) : (
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: 'black',
+            justifyContent: 'center',
+          }}
+        >
+          {Object.keys(exampleMap).map((key) => (
+            <Button key={key} title={key} onPress={() => setPage(key)} />
+          ))}
+        </View>
+      )}
+    </SafeAreaProvider>
   )
 }
 

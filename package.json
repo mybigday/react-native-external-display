@@ -5,25 +5,24 @@
   "scripts": {
     "lint": "eslint .",
     "release": "./scripts/release.sh",
-    "postinstall": "patch-package && npm run install:examples",
+    "postinstall": "npm run install:examples",
     "install:examples": "cd packages/RNExternalDisplayExample && npm install && cd ../IPadMultiScenesHeadlessExample && npm install"
   },
   "dependencies": {
-    "@babel/core": "^7.20.0",
-    "@babel/runtime": "^7.20.0",
+    "@babel/core": "^7.25.2",
+    "@babel/runtime": "^7.25.0",
     "@fugood/eslint-config-react": "^0.5.1",
+    "@react-native/babel-preset": "0.88.1",
     "babel-plugin-closure-elimination": "^1.3.0",
     "babel-plugin-transform-remove-console": "^6.9.4",
     "eslint": "^8.43.0",
     "eslint-plugin-ft-flow": "^3.0.0",
     "hermes-eslint": "^0.19.2",
     "lerna": "^7.0.0",
-    "metro-react-native-babel-preset": "0.73.10",
-    "patch-package": "^8.0.0",
-    "react": "18.2.0",
-    "react-native": "0.71.11",
-    "react-native-gesture-handler": "^2.12.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "^3.5.1",
     "react-native-version": "^4.0.0",
-    "react-native-webview": "^13.2.2"
+    "react-native-webview": "^14.0.1"
   }
 }

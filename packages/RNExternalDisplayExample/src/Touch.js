@@ -1,15 +1,44 @@
 // @flow
 
-import React, { useState } from 'react'
-import { SafeAreaView, View, Text, Button, Animated } from 'react-native'
+import React, { useRef, useState } from 'react'
+import { View, Text, Button, Animated } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import ExternalDisplay, { getScreens } from 'react-native-external-display'
 import {
   GestureHandlerRootView,
-  Swipeable,
+  GestureDetector,
+  usePanGesture,
   TouchableOpacity,
   RectButton,
 } from 'react-native-gesture-handler'
 import ScreenControl from './utils/ScreenControl'
+
+function Draggable() {
+  const translateX = useRef(new Animated.Value(0)).current
+  const offsetX = useRef(0)
+  const pan = usePanGesture({
+    runOnJS: true,
+    onUpdate: (e) => translateX.setValue(offsetX.current + e.translationX),
+    onDeactivate: (e) => {
+      offsetX.current += e.translationX
+    },
+  })
+  return (
+    <GestureDetector gesture={pan}>
+      <Animated.View
+        style={{
+          padding: 8,
+          backgroundColor: 'blue',
+          transform: [{ translateX }],
+        }}
+      >
+        <Text style={{ color: 'white', fontSize: 16 }}>
+          Gesture Handler Pan (Drag me)
+        </Text>
+      </Animated.View>
+    </GestureDetector>
+  )
+}
 
 type Props = {
   onBack: () => void,
@@ -61,42 +90,17 @@ export default function Example(props: Props) {
                 </Text>
               </TouchableOpacity>
 
-              <Swipeable
-                renderLeftActions={(progress, dragX) => {
-                  const trans = dragX.interpolate({
-                    inputRange: [0, 50, 100, 101],
-                    outputRange: [-20, 0, 0, 1],
-                  })
-                  return (
-                    <RectButton
-                      style={{
-                        padding: 8,
-                        backgroundColor: 'blue',
-                        justifyContent: 'center',
-                      }}
-                      onPress={() => {
-                        alert('Working')
-                      }}
-                    >
-                      <Animated.Text
-                        style={[
-                          {
-                            color: 'white',
-                            fontSize: 16,
-                            transform: [{ translateX: trans }],
-                          },
-                        ]}
-                      >
-                        Alert
-                      </Animated.Text>
-                    </RectButton>
-                  )
+              <RectButton
+                style={{ padding: 8, backgroundColor: 'green' }}
+                onPress={() => {
+                  alert('Working')
                 }}
               >
-                <Text style={{ padding: 8, color: 'white', fontSize: 16 }}>
-                  Gesture Handler Swipeable (Left)
+                <Text style={{ color: 'white', fontSize: 16 }}>
+                  Gesture Handler RectButton
                 </Text>
-              </Swipeable>
+              </RectButton>
+              <Draggable />
             </View>
           </ExternalDisplay>
         )}
