@@ -15,6 +15,8 @@ module.exports = {
   },
   rules: {
     'import/order': 0,
+    // `defaultProps` of function components is no longer supported in React 19
+    'react/require-default-props': 0,
   },
   settings: {
     'import/resolver': {

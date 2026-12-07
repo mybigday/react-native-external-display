@@ -225,6 +225,13 @@ using namespace facebook::react;
   return self;
 }
 
+// The view holds per-screen state (window, touch handler, subviews),
+// so do not put it in the recycle pool
++ (BOOL)shouldBeRecycled
+{
+  return NO;
+}
+
 - (void)mountChildComponentView:(UIView<RCTComponentViewProtocol> *)childComponentView index:(NSInteger)index
 {
   [_subviews insertObject:childComponentView atIndex:index];

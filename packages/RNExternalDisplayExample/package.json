@@ -8,18 +8,24 @@
     "start": "react-native start"
   },
   "dependencies": {
-    "react": "18.2.0",
-    "react-native": "0.71.11",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
     "react-native-external-display": "file:../react-native-external-display",
-    "react-native-gesture-handler": "^2.12.0",
-    "react-native-webview": "^13.2.2"
+    "react-native-gesture-handler": "^3.5.1",
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-webview": "^14.0.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.20.0",
-    "@babel/runtime": "^7.20.0",
-    "metro-react-native-babel-preset": "0.73.10"
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-android": "20.2.0",
+    "@react-native-community/cli-platform-ios": "20.2.0",
+    "@react-native/babel-preset": "0.88.1",
+    "@react-native/metro-config": "0.88.1"
   },
-  "jest": {
-    "preset": "react-native"
+  "engines": {
+    "node": ">= 22.11.0"
   }
 }

@@ -9,10 +9,10 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4.0.3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 16.x
+          node-version: 22.x
           cache: npm
           cache-dependency-path: '**/package-lock.json'
       - name: Run test
@@ -23,26 +23,24 @@ jobs:
   test-ios-newarch:
     runs-on: macOS-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4.0.3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 16.x
+          node-version: 22.x
           cache: npm
           cache-dependency-path: '**/package-lock.json'
       - name: Cache pods
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             packages/RNExternalDisplayExample/ios/Pods
             packages/RNExternalDisplayExample/ios/build
-          key: ${{ runner.os }}-pods-newarch-${{ hashFiles('**/packages/RNExternalDisplayExample/Podfile.lock') }}
+          key: ${{ runner.os }}-pods-newarch-${{ hashFiles('packages/RNExternalDisplayExample/ios/Podfile.lock') }}
           restore-keys: |
             ${{ runner.os }}-pods-newarch-
       - name: Install deps
         run: npm ci
       - name: Build RNExternalDisplayExample
-        env:
-          RCT_NEW_ARCH_ENABLED: 1
         run: |
           cd packages/RNExternalDisplayExample/ios
           pod repo update
@@ -50,47 +48,17 @@ jobs:
           cd ..
           xcodebuild -workspace ios/RNExternalDisplayExample.xcworkspace -scheme RNExternalDisplayExample -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build
 
-  test-ios-oldarch:
-    runs-on: macOS-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4.0.3
-        with:
-          node-version: 16.x
-          cache: npm
-          cache-dependency-path: '**/package-lock.json'
-      - name: Cache pods
-        uses: actions/cache@v4
-        with:
-          path: |
-            packages/RNExternalDisplayExample/ios/Pods
-            packages/RNExternalDisplayExample/ios/build
-          key: ${{ runner.os }}-pods-oldarch-${{ hashFiles('**/RNExternalDisplayExample/ios/Podfile.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-pods-oldarch-
-      - name: Install deps
-        run: npm ci
-      - name: Build RNExternalDisplayExample
-        env:
-          RCT_NEW_ARCH_ENABLED: 0
-        run: |
-          cd packages/RNExternalDisplayExample/ios
-          pod repo update
-          pod install
-          cd ..
-          xcodebuild -workspace ios/RNExternalDisplayExample.xcworkspace -scheme RNExternalDisplayExample -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build
-  
   test-android-newarch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4.0.3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 16.x
+          node-version: 22.x
           cache: npm
           cache-dependency-path: '**/package-lock.json'
       - name: Install Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: zulu
           java-version: 17
@@ -105,26 +73,4 @@ jobs:
       - name: Build RNExternalDisplayExample
         run: |
           cd packages/RNExternalDisplayExample/android
-          ./gradlew assemblerelease
-
-  test-android-oldarch:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4.0.3
-        with:
-          node-version: 16.x
-          cache: npm
-          cache-dependency-path: '**/package-lock.json'
-      - name: Install Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: zulu
-          java-version: 17
-      - name: Install deps
-        run: npm ci
-      - name: Build RNExternalDisplayExample
-        run: |
-          cd packages/RNExternalDisplayExample/android
-          sed -i 's/newArchEnabled=true/newArchEnabled=false/g' gradle.properties
           ./gradlew assemblerelease

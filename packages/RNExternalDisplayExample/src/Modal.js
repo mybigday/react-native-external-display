@@ -1,7 +1,8 @@
 // @flow
 
 import React, { useEffect, useState } from 'react'
-import { SafeAreaView, Text, View, Button, Modal } from 'react-native'
+import { Text, View, Button, Modal } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import ExternalDisplay, { getScreens } from 'react-native-external-display'
 import ScreenControl from './utils/ScreenControl'
 
@@ -39,8 +40,8 @@ export default function Example(props: Props) {
             onScreenConnect={setInfo}
             onScreenDisconnect={setInfo}
           >
-            {/* Wrap view to avoid error */}
-            <View>
+            {/* Wrap view to avoid error (Keep it from being flattened) */}
+            <View collapsable={false}>
               <Modal animationType="slide" visible={open}>
                 <View
                   style={{

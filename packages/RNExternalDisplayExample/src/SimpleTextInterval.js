@@ -1,7 +1,8 @@
 // @flow
 
 import React, { useEffect, useState } from 'react'
-import { SafeAreaView, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import ExternalDisplay, { getScreens } from 'react-native-external-display'
 import ScreenControl from './utils/ScreenControl'
 
