@@ -7,16 +7,16 @@ import { getScreens } from './screens'
 import listenEvent from './EventEmitter'
 
 type ExternalDisplayOptions = {
-  onScreenConnect: Function,
-  onScreenChange: Function,
-  onScreenDisconnect: Function,
+  onScreenConnect?: Function,
+  onScreenChange?: Function,
+  onScreenDisconnect?: Function,
 }
 
 export const useExternalDisplay = ({
   onScreenConnect,
   onScreenChange,
   onScreenDisconnect,
-}?: ExternalDisplayOptions = {}) => {
+}: ExternalDisplayOptions = {}) => {
   const [screens, setScreens] = useState(getScreens())
 
   useEffect(() => {

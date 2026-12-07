@@ -33,8 +33,8 @@ type Props = {
 
 const ExternalDisplayView = (props: Props) => {
   const {
-    screen,
-    fallbackInMainScreen,
+    screen = '',
+    fallbackInMainScreen = false,
     mainScreenStyle,
     style,
     onScreenConnect,
@@ -66,16 +66,6 @@ const ExternalDisplayView = (props: Props) => {
       />
     </ScreenContext.Provider>
   )
-}
-
-ExternalDisplayView.defaultProps = {
-  style: undefined,
-  mainScreenStyle: undefined,
-  screen: '',
-  fallbackInMainScreen: false,
-  onScreenConnect: () => {},
-  onScreenChange: () => {},
-  onScreenDisconnect: () => {},
 }
 
 export { getScreens, useExternalDisplay, SceneManager }
