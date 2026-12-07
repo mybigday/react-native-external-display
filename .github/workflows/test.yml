@@ -13,20 +13,12 @@ jobs:
       - uses: actions/setup-node@v4.0.3
         with:
           node-version: 16.x
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: echo "::set-output name=dir::$(yarn cache dir)"
-      - uses: actions/cache@v4
-        id: yarn-cache
-        with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
       - name: Run test
         run: |
-          yarn
-          yarn lint
+          npm ci
+          npm run lint
 
   test-ios-newarch:
     runs-on: macOS-latest
@@ -35,16 +27,8 @@ jobs:
       - uses: actions/setup-node@v4.0.3
         with:
           node-version: 16.x
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: echo "::set-output name=dir::$(yarn cache dir)"
-      - uses: actions/cache@v4
-        id: yarn-cache
-        with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
       - name: Cache pods
         uses: actions/cache@v4
         with:
@@ -55,7 +39,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pods-newarch-
       - name: Install deps
-        run: yarn
+        run: npm ci
       - name: Build RNExternalDisplayExample
         env:
           RCT_NEW_ARCH_ENABLED: 1
@@ -73,16 +57,8 @@ jobs:
       - uses: actions/setup-node@v4.0.3
         with:
           node-version: 16.x
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: echo "::set-output name=dir::$(yarn cache dir)"
-      - uses: actions/cache@v4
-        id: yarn-cache
-        with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
       - name: Cache pods
         uses: actions/cache@v4
         with:
@@ -93,7 +69,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pods-oldarch-
       - name: Install deps
-        run: yarn
+        run: npm ci
       - name: Build RNExternalDisplayExample
         env:
           RCT_NEW_ARCH_ENABLED: 0
@@ -111,16 +87,8 @@ jobs:
       - uses: actions/setup-node@v4.0.3
         with:
           node-version: 16.x
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: echo "::set-output name=dir::$(yarn cache dir)"
-      - uses: actions/cache@v4
-        id: yarn-cache
-        with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
       - name: Install Java
         uses: actions/setup-java@v4
         with:
@@ -133,7 +101,7 @@ jobs:
       #     echo no | $ANDROID_HOME/tools/bin/avdmanager create avd --force -n Test -k "system-images;android-28;google_apis;x86"
       #     $ANDROID_HOME/emulator/emulator -avd test -no-audio -no-window &
       - name: Install deps
-        run: yarn
+        run: npm ci
       - name: Build RNExternalDisplayExample
         run: |
           cd packages/RNExternalDisplayExample/android
@@ -146,23 +114,15 @@ jobs:
       - uses: actions/setup-node@v4.0.3
         with:
           node-version: 16.x
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: echo "::set-output name=dir::$(yarn cache dir)"
-      - uses: actions/cache@v4
-        id: yarn-cache
-        with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
       - name: Install Java
         uses: actions/setup-java@v4
         with:
           distribution: zulu
           java-version: 17
       - name: Install deps
-        run: yarn
+        run: npm ci
       - name: Build RNExternalDisplayExample
         run: |
           cd packages/RNExternalDisplayExample/android

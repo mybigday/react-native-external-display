@@ -2,15 +2,6 @@
   "name": "rnexternaldisplayexample",
   "version": "0.6.6",
   "private": true,
-  "workspaces": {
-    "nohoist": [
-      "react-native",
-      "react-native/**",
-      "react-native-external-display",
-      "react-native-gesture-handler",
-      "react-native-webview"
-    ]
-  },
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
@@ -19,7 +10,7 @@
   "dependencies": {
     "react": "18.2.0",
     "react-native": "0.71.11",
-    "react-native-external-display": "^0.6.6",
+    "react-native-external-display": "file:../react-native-external-display",
     "react-native-gesture-handler": "^2.12.0",
     "react-native-webview": "^13.2.2"
   },

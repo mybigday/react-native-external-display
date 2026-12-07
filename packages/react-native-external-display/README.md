@@ -6,7 +6,7 @@ React Native view renderer on External Display. Also supports Multiple Scenes on
 
 ## Installation
 
-- Add dependency with `yarn add react-native-external-display`
+- Add dependency with `npm install react-native-external-display`
 - You may need to run `react-native link react-native-external-display` or autolinking.
 
 ## Usage

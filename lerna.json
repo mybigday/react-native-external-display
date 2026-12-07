@@ -4,6 +4,6 @@
     "packages/*"
   ],
   "version": "0.6.6",
-  "npmClient": "yarn",
+  "npmClient": "npm",
   "$schema": "node_modules/lerna/schemas/lerna-schema.json"
 }
